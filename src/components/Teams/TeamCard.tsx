@@ -1,8 +1,8 @@
 // src/components/Teams/TeamCard.tsx
 
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { Team } from './teamsData';
-import { Users, Globe, Sparkles, Zap, Star, Diamond, Hexagon, Triangle, Building2} from 'lucide-react';
+import { Users, Globe, Sparkles, Zap, Star, Diamond, Hexagon, Triangle, Building2, Github, Presentation} from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 /* =========================================
@@ -153,13 +153,42 @@ interface TeamCardProps {
 }
 
 const TeamCard: React.FC<TeamCardProps> = React.memo(({ team }) => {
-    const { t } = useLanguage();
-    
+    const { t, language } = useLanguage();
+    const [logoSrc, setLogoSrc] = useState<string>('');
+
     // Memoizar la separación de miembros
     const { hackers, mentors } = useMemo(() => ({
         hackers: team.members.filter(m => m.role === 'hacker'),
         mentors: team.members.filter(m => m.role === 'mentor')
     }), [team.members]);
+
+    // Intentar cargar el logo con diferentes extensiones
+    useEffect(() => {
+        const extensions = ['jpg', 'jpeg', 'png'];
+        const basePath = `/quantum_hackaton/img/teams/team${team.number}/logoTeam${team.number}`;
+
+        const tryLoadImage = async () => {
+            for (const ext of extensions) {
+                const path = `${basePath}.${ext}`;
+                try {
+                    const img = new Image();
+                    await new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = reject;
+                        img.src = path;
+                    });
+                    setLogoSrc(path);
+                    return;
+                } catch {
+                    continue;
+                }
+            }
+            // Si ninguna extensión funciona, usar un fallback
+            setLogoSrc('');
+        };
+
+        tryLoadImage();
+    }, [team.number]);
 
     // Iconos únicos para cada equipo - Memoizado
     const TeamIcon = useMemo(() => {
@@ -194,26 +223,65 @@ const TeamCard: React.FC<TeamCardProps> = React.memo(({ team }) => {
     return (
         <div id={`team-${team.number}`} className="scroll-mt-24">
             {/* Header del equipo */}
-            <div className="mb-12">
-                <div className="flex items-center gap-8">
-                    <div className={`w-24 h-24 rounded-2xl ${teamColors.accent} flex items-center justify-center shadow-lg will-change-transform`}>
-                        <span className="text-4xl font-light text-white">
-                            {String(team.number).padStart(2, '0')}
-                        </span>
+            <div className="mb-8">
+                <div className="flex items-center gap-6">
+                    <div className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg will-change-transform border-2 border-slate-100 ${logoSrc ? 'bg-white' : teamColors.accent}`}>
+                        {logoSrc ? (
+                            <img
+                                src={logoSrc}
+                                alt={`Logo ${team.name}`}
+                                className="max-w-full max-h-full object-contain"
+                                loading="eager"
+                                style={{ padding: '8px' }}
+                            />
+                        ) : (
+                            <span className="text-3xl font-light text-white">
+                                {String(team.number).padStart(2, '0')}
+                            </span>
+                        )}
                     </div>
                     <div className="flex-1">
-                        <h2 className="text-4xl font-bold text-slate-900 tracking-tight mb-2">
+                        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
                             {team.name}
                         </h2>
                     </div>
                 </div>
             </div>
 
-            {/* Grid principal */}
-            <div className="grid lg:grid-cols-12 gap-10 items-start">
-                {/* Columna izquierda - Centrada verticalmente */}
-                <div className="lg:col-span-4 self-center">
-                    <div className={`w-full h-80 rounded-2xl bg-gradient-to-br ${teamColors.bg} flex flex-col items-center justify-center relative overflow-hidden border-2 ${teamColors.border} shadow-lg mb-6`}>
+            <div className="space-y-8">
+                {/* Foto del equipo - Ancho completo y grande */}
+                {team.teamPhoto ? (
+                    <div className="w-full h-[650px] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200 relative">
+                        <div className="relative group w-full h-full">
+                            <img
+                                key={team.teamPhoto}
+                                src={team.teamPhoto}
+                                alt={t('teams.teamPhoto', { name: team.name })}
+                                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                loading="eager"
+                            />
+                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <p className="text-white font-bold text-2xl mb-2">{team.name}</p>
+                                        <div className="flex gap-6 text-base text-white/90">
+                                            <span className="flex items-center gap-2">
+                                                <Users className="w-4 h-4" />
+                                                {hackers.length} {t('teams.hackers')}
+                                            </span>
+                                            <span>•</span>
+                                            <span className="flex items-center gap-2">
+                                                <Star className="w-4 h-4" />
+                                                {mentors.length} {mentors.length === 1 ? t('teams.mentor') : t('teams.mentors')}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <div className={`w-full h-96 rounded-3xl bg-gradient-to-br ${teamColors.bg} flex flex-col items-center justify-center relative overflow-hidden border-2 ${teamColors.border} shadow-lg`}>
                         <div
                             className="absolute inset-0 opacity-10"
                             style={{
@@ -223,19 +291,32 @@ const TeamCard: React.FC<TeamCardProps> = React.memo(({ team }) => {
                         />
                         <div className="relative z-10 text-center">
                             <TeamIcon />
-                            <p className="text-3xl font-bold text-slate-700 mt-6">Team {team.number}</p>
+                            <p className="text-4xl font-bold text-slate-700 mt-6">Team {team.number}</p>
                             <div className="mt-4 space-y-2">
-                                <p className="text-lg font-medium text-slate-600">{hackers.length} {t('teams.hackers')}</p>
-                                <p className="text-lg font-medium text-slate-600">
+                                <p className="text-xl font-medium text-slate-600">{hackers.length} {t('teams.hackers')}</p>
+                                <p className="text-xl font-medium text-slate-600">
                                     {mentors.length} {mentors.length === 1 ? t('teams.mentor') : t('teams.mentors')}
                                 </p>
                             </div>
                         </div>
                     </div>
-                </div>
+                )}
 
-                {/* Columna derecha */}
-                <div className="lg:col-span-8 space-y-10">
+                {/* Descripción del proyecto */}
+                {team.description && team.description[language] && (
+                    <div className="bg-gradient-to-r from-[#075184]/5 via-blue-50/50 to-indigo-50/30 rounded-2xl p-6 border-2 border-[#075184]/10">
+                        <h4 className="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <Sparkles className="w-5 h-5 text-[#075184]" />
+                            {t('teams.project.title')}
+                        </h4>
+                        <p className="text-base text-slate-700 leading-relaxed">
+                            {team.description[language]}
+                        </p>
+                    </div>
+                )}
+
+                {/* Miembros del equipo */}
+                <div className="space-y-10">
                     {/* Hackers */}
                     {hackers.length > 0 && (
                         <TeamMembersSection
@@ -275,6 +356,50 @@ const TeamCard: React.FC<TeamCardProps> = React.memo(({ team }) => {
                         </div>
                     )}
                 </div>
+
+                {/* Enlaces de GitHub y Presentación - Al final */}
+                {(team.github || team.presentation) && (
+                    <div className="grid md:grid-cols-2 gap-4 pt-6 border-t-2 border-slate-100">
+                        {team.github && (
+                            <a
+                                href={team.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-4 p-5 bg-gradient-to-r from-slate-50 to-slate-100 hover:from-[#075184]/10 hover:to-blue-50 rounded-2xl transition-all duration-300 group border-2 border-slate-200 hover:border-[#075184]/40 hover:shadow-lg"
+                            >
+                                <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                                    <Github className="w-6 h-6 text-slate-600 group-hover:text-[#075184] transition-colors" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="text-sm font-bold text-slate-800 group-hover:text-[#075184] transition-colors">
+                                        {t('teams.project.github')}
+                                    </p>
+                                    <p className="text-xs text-slate-500 mt-0.5">{t('teams.project.viewGithub')}</p>
+                                </div>
+                                <span className="text-slate-400 group-hover:text-[#075184] transition-colors text-xl">→</span>
+                            </a>
+                        )}
+                        {team.presentation && (
+                            <a
+                                href={team.presentation}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-4 p-5 bg-gradient-to-r from-slate-50 to-slate-100 hover:from-[#075184]/10 hover:to-blue-50 rounded-2xl transition-all duration-300 group border-2 border-slate-200 hover:border-[#075184]/40 hover:shadow-lg"
+                            >
+                                <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
+                                    <Presentation className="w-6 h-6 text-slate-600 group-hover:text-[#075184] transition-colors" />
+                                </div>
+                                <div className="flex-1">
+                                    <p className="text-sm font-bold text-slate-800 group-hover:text-[#075184] transition-colors">
+                                        {t('teams.project.presentation')}
+                                    </p>
+                                    <p className="text-xs text-slate-500 mt-0.5">{t('teams.project.viewPresentation')}</p>
+                                </div>
+                                <span className="text-slate-400 group-hover:text-[#075184] transition-colors text-xl">→</span>
+                            </a>
+                        )}
+                    </div>
+                )}
             </div>
         </div>
     );

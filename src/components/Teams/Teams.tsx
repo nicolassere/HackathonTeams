@@ -169,22 +169,8 @@ const Teams: React.FC = React.memo(() => {
             {/* Slider Container */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="relative">
-                    
-                    {/* Team Card Container */}
-                    <div className="relative overflow-hidden">
-                        <div 
-                            className={`transition-all duration-500 ease-in-out will-change-transform ${
-                                isAnimating ? 'opacity-0 transform scale-95' : 'opacity-100 transform scale-100'
-                            }`}
-                        >
-                            <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/30 p-8 lg:p-12">
-                                <React.Suspense fallback={<TeamCardSkeleton />}>
-                                    <TeamCardNoPhotos team={currentTeamData} />
-                                </React.Suspense>
-                            </div>
-                        </div>
-                    </div>
-                    {/* Navegación */}
+
+                    {/* Navegación - Movida arriba */}
                     <div className="flex justify-between items-center mb-8">
                         <button
                             onClick={prevTeam}
@@ -222,14 +208,28 @@ const Teams: React.FC = React.memo(() => {
                         </button>
                     </div>
 
-
                     {/* Contador de equipos */}
-                    <div className="text-center mt-8">
+                    <div className="text-center mb-8">
                         <div className="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-2xl border border-[#075184]/20 shadow-lg">
                             <Flag className="w-5 h-5 text-[#075184]" />
                             <span className="text-lg font-bold text-[#075184]">
                                 {t('teams.teamCounter', { current: currentTeam + 1, total: teamsData.length })}
                             </span>
+                        </div>
+                    </div>
+
+                    {/* Team Card Container */}
+                    <div className="relative overflow-hidden">
+                        <div
+                            className={`transition-all duration-500 ease-in-out will-change-transform ${
+                                isAnimating ? 'opacity-0 transform scale-95' : 'opacity-100 transform scale-100'
+                            }`}
+                        >
+                            <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/30 p-8 lg:p-12">
+                                <React.Suspense fallback={<TeamCardSkeleton />}>
+                                    <TeamCardNoPhotos team={currentTeamData} />
+                                </React.Suspense>
+                            </div>
                         </div>
                     </div>
                 </div>

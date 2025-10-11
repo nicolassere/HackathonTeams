@@ -383,6 +383,13 @@ const translations = {
         'teams.stats.countries': 'Países',
         'nav.teams': 'Equipos',
 
+        // Teams - Project info
+        'teams.project.title': 'Sobre el Proyecto',
+        'teams.project.github': 'Repositorio GitHub',
+        'teams.project.presentation': 'Presentación',
+        'teams.project.viewGithub': 'Ver en GitHub',
+        'teams.project.viewPresentation': 'Ver Presentación',
+
 
 
     },
@@ -755,7 +762,14 @@ const translations = {
         'teams.stats.mentors': 'Mentors',
         'teams.stats.countries': 'Countries',
 
-        'nav.teams': 'Teams'
+        'nav.teams': 'Teams',
+
+        // Teams - Project info
+        'teams.project.title': 'About the Project',
+        'teams.project.github': 'GitHub Repository',
+        'teams.project.presentation': 'Presentation',
+        'teams.project.viewGithub': 'View on GitHub',
+        'teams.project.viewPresentation': 'View Presentation',
 
     },
 
@@ -1121,6 +1135,13 @@ const translations = {
         'teams.stats.countries': 'Países',
 
         'nav.teams': 'Equipes',
+
+        // Teams - Project info
+        'teams.project.title': 'Sobre o Projeto',
+        'teams.project.github': 'Repositório GitHub',
+        'teams.project.presentation': 'Apresentação',
+        'teams.project.viewGithub': 'Ver no GitHub',
+        'teams.project.viewPresentation': 'Ver Apresentação',
         },
         
 
