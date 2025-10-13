@@ -101,10 +101,10 @@ const Header = () => {
               </button>
 
               <button
-                onClick={() => handleNavigation('requirements')}
+                onClick={() => handleNavigation('photos')}
                 className="px-2 text-center text-slate-700 hover:text-[#a2832f] transition-all duration-300 font-medium relative group"
               >
-                {t('nav.requirements')}
+                {t('nav.photos')}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#a2832f] transition-all duration-300 group-hover:w-full"></span>
               </button>
 
