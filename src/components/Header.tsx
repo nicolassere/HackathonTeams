@@ -33,6 +33,12 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
+  const handleCommitteeNavigation = () => {
+    // Navegar a la página de committee
+    window.location.assign('http://ingenieria.um.edu.uy/committee/');
+    setIsMenuOpen(false);
+  };
+
   const handleLogoClick = () => {
     // Volver al home principal
     window.location.assign('http://ingenieria.um.edu.uy/quantum_hackaton/');
@@ -110,13 +116,12 @@ const Header = () => {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#a2832f] transition-all duration-300 group-hover:w-full"></span>
               </button>
 
-              {/* Teams - Resaltado porque estamos aquí */}
               <button
                 onClick={handleTeamsNavigation}
-                className="px-2 text-center transition-all duration-300 font-medium relative group text-[#a2832f] bg-[#f0e6c8]/50 rounded-lg"
+                className="px-2 text-center transition-all duration-300 font-medium relative group text-slate-700 hover:text-[#a2832f]"
               >
                 {t('nav.teams')}
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#a2832f] transition-all duration-300"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#a2832f] transition-all duration-300 group-hover:w-full"></span>
               </button>
 
               <button
@@ -124,6 +129,14 @@ const Header = () => {
                 className="px-2 text-center text-slate-700 hover:text-[#a2832f] transition-all duration-300 font-medium relative group"
               >
                 {t('nav.timetable')}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#a2832f] transition-all duration-300 group-hover:w-full"></span>
+              </button>
+
+              <button
+                onClick={handleCommitteeNavigation}
+                className="px-2 text-center text-slate-700 hover:text-[#a2832f] transition-all duration-300 font-medium relative group"
+              >
+                {t('nav.committee')}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#a2832f] transition-all duration-300 group-hover:w-full"></span>
               </button>
 
@@ -215,12 +228,11 @@ const Header = () => {
                 {t('nav.registration')}
               </button>
 
-              {/* Teams para móvil - resaltado */}
               <button
                 onClick={handleTeamsNavigation}
-                className="text-left transition-colors font-medium text-[#a2832f] font-semibold"
+                className="text-left text-slate-700 hover:text-[#a2832f] transition-colors font-medium"
               >
-                {t('nav.teams')} (actual)
+                {t('nav.teams')}
               </button>
 
               <button
@@ -228,6 +240,13 @@ const Header = () => {
                 className="text-left text-slate-700 hover:text-[#a2832f] transition-colors font-medium"
               >
                 {t('nav.timetable')}
+              </button>
+
+              <button
+                onClick={handleCommitteeNavigation}
+                className="text-left text-slate-700 hover:text-[#a2832f] transition-colors font-medium"
+              >
+                {t('nav.committee')}
               </button>
 
               <button
